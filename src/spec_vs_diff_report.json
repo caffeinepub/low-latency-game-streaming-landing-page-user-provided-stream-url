@@ -1,0 +1,47 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T19:29:44.431Z",
+  "summary": "Diff adds a single-page React frontend with a hero section, prominent disclaimer, a stream URL input/player component, URL persistence hook, and a performance panel. However, the required generated image files are not shown as added under the specified public assets path, and Internet Identity/auth scaffolding is introduced despite auth being a stated non-goal.",
+  "missing_requirements": [
+    {
+      "id": "REQ-6",
+      "requirement": "Add the required generated images as static assets under frontend/public/assets/generated and render them on the home page (hero background and a small icon).",
+      "reason": "App.tsx references the required filenames, but the diff summary does not show the image files being added under frontend/public/assets/generated, so the requirement that the generated images exist as static assets is not evidenced.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication provider and related actor/query hooks were added (AuthClient-based II context, useActor hook, react-query integration).",
+      "reason": "BuildRequest states that no authentication is required for this build and third-party auth beyond Internet Identity is a non-goal; adding full Internet Identity scaffolding is not requested by any REQ-1..REQ-6 acceptance criteria for the landing page/stream player.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/PerformancePanel.tsx",
+    "frontend/src/components/StreamPlayer.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/usePersistedStreamUrl.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

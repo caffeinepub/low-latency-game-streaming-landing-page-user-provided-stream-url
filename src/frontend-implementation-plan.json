@@ -1,0 +1,133 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Low-latency stream player landing page (single-page, user-provided URL)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add clear on-page disclaimer and explanation that the site only plays user-provided legal stream URLs and does not provide GTA San Andreas or copyrighted game files.",
+      "acceptanceCriteria": [
+        "The home page includes a visible disclaimer in English that the app does not provide GTA San Andreas or any game binaries/assets.",
+        "The home page explains in plain English that the site can only play a user-provided stream/video URL and that performance/lag depends on the source and network."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page layout and include a prominent English disclaimer section stating the app does not include/distribute GTA San Andreas (or any copyrighted game files) and that users must provide their own legal stream/video URL; use shadcn-ui components (e.g., Card/Alert/Typography patterns) to present the disclaimer clearly—Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement a Stream Player section with URL input, load action, HTML5 video controls, and visible playback/load errors.",
+      "acceptanceCriteria": [
+        "User can paste a URL and click a button to load it into a video player.",
+        "If the media fails to load/play, the UI shows an error message in English (not just a console error).",
+        "The video player provides standard controls and supports fullscreen."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/StreamPlayer.tsx",
+          "operation": "create",
+          "description": "Create a Stream Player component with a URL input, a Load/Play action, an HTML5 <video> element with standard controls (including fullscreen), and an in-UI English status/error area driven by video element events; use shadcn-ui components (e.g., Input, Button, Card, Alert) for the form and messaging—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the StreamPlayer component into the single-page home layout so it is visible and usable without navigation; use shadcn-ui layout primitives (e.g., Card/Separator) as needed—Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add Low-lag tips content and a lightweight Performance panel showing in-browser video element stats without real-time sockets.",
+      "acceptanceCriteria": [
+        "A “Low-lag tips” section exists and is readable on mobile and desktop.",
+        "A small “Performance” panel shows at least: playback state, current time/duration, and one additional metric when available (e.g., dropped frames)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PerformancePanel.tsx",
+          "operation": "create",
+          "description": "Create a lightweight Performance panel component that reads stats from a provided HTMLVideoElement reference (e.g., paused/playback state, readyState, currentTime/duration) and conditionally shows one additional metric when supported (e.g., dropped frames via getVideoPlaybackQuality); present it in a small card using shadcn-ui components—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/StreamPlayer.tsx",
+          "operation": "modify",
+          "description": "Integrate the PerformancePanel into the Stream Player section by passing the video element reference and updating displayed stats on an interval/requestAnimationFrame without sockets; ensure the Low-lag tips section is present and readable on mobile/desktop using shadcn-ui components for consistent typography and spacing—Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Persist last-used stream URL in the browser with a clear action to remove it (no login).",
+      "acceptanceCriteria": [
+        "After entering a stream URL and reloading the page, the input is prefilled with the last saved URL.",
+        "There is a clear “Clear saved URL” action that removes the persisted value."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePersistedStreamUrl.ts",
+          "operation": "create",
+          "description": "Create a small hook that reads/writes the last-used stream URL to localStorage, returns the current value and setters, and exposes a clear/remove function (no authentication)."
+        },
+        {
+          "path": "frontend/src/components/StreamPlayer.tsx",
+          "operation": "modify",
+          "description": "Use the usePersistedStreamUrl hook to prefill the URL input on load, save the URL when the user loads/plays, and provide a clearly labeled “Clear saved URL” UI action (use a shadcn-ui Button) that removes the persisted value—Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply a coherent “retro 2000s console night drive” theme (dark base, neon green + warm orange accents; avoid blue/purple).",
+      "acceptanceCriteria": [
+        "All primary UI elements (header, buttons, cards, typography) follow a consistent theme.",
+        "The palette avoids blue/purple as primary accents and uses neon green + warm orange on a dark background."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles and Tailwind CSS variable definitions to enforce a dark base theme with neon green as primary and warm orange as accent (avoid blue/purple), including consistent typography and spacing defaults aligned with shadcn-ui theming conventions."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust/extend Tailwind theme tokens as needed to support the retro night-drive palette and consistent component styling while keeping primary accents neon green and warm orange (avoid blue/purple as primary accents)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply the theme consistently across header/hero, buttons, cards, and typography using Tailwind classes and shadcn-ui components to ensure the retro 2000s console night drive look is coherent—Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add required generated images as static assets and render them on the home page as a hero background and small icon.",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated with the specified filenames.",
+        "The hero background and icon are visible on the home page and scale properly on mobile/desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/hero-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated hero background image asset at frontend/public/assets/generated/hero-bg.dim_1920x1080.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/gamepad-icon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated gamepad icon asset at frontend/public/assets/generated/gamepad-icon.dim_256x256.png."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the hero background using frontend/public/assets/generated/hero-bg.dim_1920x1080.png and display the small icon using frontend/public/assets/generated/gamepad-icon.dim_256x256.png within the home page hero/header; ensure both scale properly on mobile/desktop."
+        }
+      ]
+    }
+  ]
+}

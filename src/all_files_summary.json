@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no backend logic.",
+  "feature_evidence.json": "Feature evidence manifest mapping implemented features to source files and components.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing each frontend file’s purpose and functionality.",
+  "frontend/index.css": "Tailwind base/theme variables defining light and dark OKLCH color schemes and global styling.",
+  "frontend/index.html": "Basic HTML shell loading the React app entry point.",
+  "frontend/src/App.tsx": "Main app layout with hero section, legal disclaimer, stream player embed, and themed footer.",
+  "frontend/src/components/PerformancePanel.tsx": "Real‑time video playback stats panel using requestAnimationFrame to show state, timing, and frame metrics.",
+  "frontend/src/components/StreamPlayer.tsx": "User‑provided stream URL loader with persistence, error handling, video playback, and low‑lag guidance.",
+  "frontend/src/hooks/useActor.ts": "React hook that creates and caches an Internet Identity–aware backend actor using React Query.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides a React context and provider for managing Internet Identity authentication, including loading, login, logout, and status tracking.",
+  "frontend/src/hooks/usePersistedStreamUrl.ts": "Custom hook that stores, retrieves, and clears a stream URL in localStorage.",
+  "frontend/src/hooks/useQueries.ts": "Empty module indicating no backend queries are used.",
+  "frontend/src/index.css": "Defines Tailwind base styles and a light/dark theme with retro console-inspired colors and utility classes.",
+  "frontend/src/main.tsx": "Bootstraps the React app with QueryClient and InternetIdentityProvider and renders the root component.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom colors, fonts, animations, and plugins for the site's theme.",
+  "project_state.json": "Holds project metadata, requirements, features, and image specifications for the GTA SA streaming site."
+}

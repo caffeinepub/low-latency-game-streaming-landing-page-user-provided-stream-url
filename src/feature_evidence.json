@@ -1,0 +1,118 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-clear-single-page-website-that-explains-what-the-app-can-and-cannot-do-it-must-state-that-the-app-does-not-include-or-distribute-gta-san-andreas-or-any-copyrighted-game-files-and-that-users-must-provide-their-own-legal-game-stream-video-source-url-to-view-content-in-the-browser",
+      "featureTitle": "Create a clear, single-page website that explains what the app can and cannot do: it must state that the app does not include or distribute GTA San Andreas (or any copyrighted game files) and that users must provide their own legal game stream/video source URL to view content in the browser.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-stream-player-section-where-the-user-can-paste-a-stream-url-e-g-an-hls-m3u8-or-direct-mp4-url-and-play-it-in-an-html5-video-player-with-basic-controls-play-pause-volume-fullscreen-and-a-visible-status-error-message-when-the-url-cannot-be-played",
+      "featureTitle": "Implement a “Stream Player” section where the user can paste a stream URL (e.g., an HLS .m3u8 or direct .mp4 URL) and play it in an HTML5 video player with basic controls (play/pause, volume, fullscreen) and a visible status/error message when the URL cannot be played.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/StreamPlayer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-simple-low-lag-tips-ui-content-describing-practical-steps-wired-connection-lower-resolution-option-if-available-close-background-apps-choose-nearer-region-and-include-a-lightweight-performance-indicator-that-shows-current-video-element-stats-available-in-browser-e-g-readystate-dropped-frames-when-supported-without-requiring-real-time-sockets",
+      "featureTitle": "Add simple “Low-lag tips” UI content describing practical steps (wired connection, lower resolution option if available, close background apps, choose nearer region) and include a lightweight “Performance” indicator that shows current video element stats available in-browser (e.g., readyState, dropped frames when supported) without requiring real-time sockets.",
+      "files": [
+        "frontend/src/components/PerformancePanel.tsx",
+        "frontend/src/components/StreamPlayer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-persist-the-last-used-stream-url-in-the-browser-so-that-when-the-user-reloads-the-page-the-input-is-prefilled-and-the-user-can-quickly-resume-do-not-require-login",
+      "featureTitle": "Persist the last-used stream URL in the browser so that when the user reloads the page, the input is prefilled and the user can quickly resume (do not require login).",
+      "files": [
+        "frontend/src/components/StreamPlayer.tsx",
+        "frontend/src/hooks/usePersistedStreamUrl.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-visual-theme-across-the-site-colors-typography-spacing-and-components-the-theme-must-feel-like-a-retro-2000s-console-night-drive-style-using-a-dark-base-with-neon-green-warm-orange-accents-avoid-blue-purple",
+      "featureTitle": "Define and apply a coherent visual theme across the site (colors, typography, spacing, and components). The theme must feel like a “retro 2000s console night drive” style using a dark base with neon green + warm orange accents (avoid blue/purple).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-required-generated-images-as-static-assets-under-frontend-public-assets-generated-and-render-them-on-the-home-page-hero-background-and-a-small-icon",
+      "featureTitle": "Add the required generated images as static assets under frontend/public/assets/generated and render them on the home page (hero background and a small icon).",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

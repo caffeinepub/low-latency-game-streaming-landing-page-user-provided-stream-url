@@ -1,0 +1,9 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH color system implementing a retro 2000s console night-drive theme (dark base, neon green primary, warm orange accent) with custom utilities for text glow and scanline effects.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Space Grotesk display font, custom glow shadows, and animation utilities to support the retro gaming aesthetic.",
+  "frontend/src/App.tsx": "Main application component featuring a hero section with generated assets, prominent disclaimer about not providing game files, stream player integration, and themed footer with attribution.",
+  "frontend/src/components/StreamPlayer.tsx": "Stream player component with URL input, video player with HTML5 controls, error handling, persisted URL management, and integrated performance monitoring and low-lag tips sections.",
+  "frontend/src/components/PerformancePanel.tsx": "Lightweight performance monitoring component that displays video playback stats (state, time, ready state, dropped frames) using requestAnimationFrame for real-time updates.",
+  "frontend/src/hooks/usePersistedStreamUrl.ts": "Custom hook for managing stream URL persistence in localStorage with get, set, and clear operations.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks (minimal as backend has no methods; all state is client-side)."
+}
